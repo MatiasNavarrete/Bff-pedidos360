@@ -4,7 +4,7 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: https://sts.windows.net/095cf233-eca7-4e46-b9bf-8113574cb7ed/
-          audience: api://80da648c-e621-43bd-b7ba-e4d2c0ea6a99
+          audiences: api://80da648c-e621-43bd-b7ba-e4d2c0ea6a99
   cloud:
     azure:
       servicebus:
@@ -12,4 +12,10 @@ spring:
 
 app:
   mensajeria:
-    cola-bff: "auditoria-queue" # Alineado completamente a la izquierda
+    cola-bff: "auditoria-queue"
+
+ms:
+  orders:
+    url: "http://localhost:8083"
+  catalog:
+    url: "http://localhost:8082"

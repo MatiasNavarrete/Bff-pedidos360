@@ -22,7 +22,8 @@ public class BffProducerService {
     }
 
     public void emitir(String mensajeJson) {
-        senderClient.sendMessage(new ServiceBusMessage(mensajeJson));
-        System.out.println("✅ Auditoría BFF enviada a Service Bus: " + mensajeJson);
+        System.out.println("Simulación: Evento de compra enviado a la cola");
+        //senderClient.sendMessage(new ServiceBusMessage(mensajeJson));
+        //System.out.println("✅ Auditoría BFF enviada a Service Bus: " + mensajeJson);
     }
 }
