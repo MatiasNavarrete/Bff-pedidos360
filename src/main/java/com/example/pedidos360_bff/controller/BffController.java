@@ -1,5 +1,6 @@
 package com.example.pedidos360_bff.controller;
 
+import com.example.pedidos360_bff.service.BffProducerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
@@ -24,16 +25,23 @@ public class BffController {
 
     @Autowired
     private OrdersClient ordersClient;
-    @Autowired private CatalogClient catalogClient;
+    @Autowired
+    private CatalogClient catalogClient;
+    @Autowired
+    private BffProducerService bffProducerService;
 
     @GetMapping("/orders")
     public ResponseEntity<?> getOrders() { return ResponseEntity.ok(ordersClient.getOrders()); }
 
     @PostMapping("/orders")
-    public ResponseEntity<?> createOrder(@RequestBody Object order) { return ResponseEntity.ok(ordersClient.createOrder(order)); }
+    public ResponseEntity<?> createOrder(@RequestBody Object order) {
+        bffProducerService.emitir("{\"evento\": \"NUEVO_PEDIDO_RECIBIDO_BFF\", \"origen\": \"Frontend\"}");
+        return ResponseEntity.ok(ordersClient.createOrder(order));
+    }
 
     @PutMapping("/orders/{id}/estado")
     public ResponseEntity<?> changeOrderState(@PathVariable Long id, @RequestParam String nuevoEstado) {
+        bffProducerService.emitir("{\"evento\": \"CAMBIO_ESTADO_SOLICITADO_BFF\", \"pedidoId\": " + id + ", \"nuevoEstado\": \"" + nuevoEstado + "\"}");
         return ResponseEntity.ok(ordersClient.changeState(id, nuevoEstado));
     }
 
