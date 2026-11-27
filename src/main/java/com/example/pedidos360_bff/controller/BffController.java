@@ -1,5 +1,6 @@
 package com.example.pedidos360_bff.controller;
 
+import com.example.pedidos360_bff.service.BffKafkaProducerService;
 import com.example.pedidos360_bff.service.BffProducerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -29,6 +30,8 @@ public class BffController {
     private CatalogClient catalogClient;
     @Autowired
     private BffProducerService bffProducerService;
+    @Autowired
+    private BffKafkaProducerService bffKafkaProducerService;
 
     @GetMapping("/orders")
     public ResponseEntity<?> getOrders() { return ResponseEntity.ok(ordersClient.getOrders()); }
@@ -36,12 +39,14 @@ public class BffController {
     @PostMapping("/orders")
     public ResponseEntity<?> createOrder(@RequestBody Object order) {
         bffProducerService.emitir("{\"evento\": \"NUEVO_PEDIDO_RECIBIDO_BFF\", \"origen\": \"Frontend\"}");
-        return ResponseEntity.ok(ordersClient.createOrder(order));
+        bffKafkaProducerService.publicarEventoPedido("nuevo-pedido", "NUEVO_PEDIDO_RECIBIDO_BFF", "Frontend", order);
+        return ResponseEntity.ok("Pedido enviado a la cola con éxito");
     }
 
     @PutMapping("/orders/{id}/estado")
     public ResponseEntity<?> changeOrderState(@PathVariable Long id, @RequestParam String nuevoEstado) {
         bffProducerService.emitir("{\"evento\": \"CAMBIO_ESTADO_SOLICITADO_BFF\", \"pedidoId\": " + id + ", \"nuevoEstado\": \"" + nuevoEstado + "\"}");
+        bffKafkaProducerService.publicarEventoEstado(String.valueOf(id), "CAMBIO_ESTADO_SOLICITADO_BFF", "Frontend", nuevoEstado);
         return ResponseEntity.ok(ordersClient.changeState(id, nuevoEstado));
     }
 
