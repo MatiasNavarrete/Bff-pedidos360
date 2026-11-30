@@ -8,7 +8,7 @@ spring:
   cloud:
     azure:
       servicebus:
-        connection-string: "Endpoint=sb://sb-pedidos360-admin.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=+KfC7BReo8KZlYU0J7rMTqNVEEjnZzYXZ+ASbKEgY/I="
+        connection-string: "Endpoint=sb://sb-pedidos360-admin.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=VGHkPbqGpD6umCR7OIOTa2UYZCq0wihbL+ASbHCH9Io="
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092,localhost:9093}
 
@@ -29,3 +29,5 @@ ms:
     url: "http://localhost:8083"
   catalog:
     url: "http://localhost:8082"
+  admin:
+    url: "http://localhost:8084"
