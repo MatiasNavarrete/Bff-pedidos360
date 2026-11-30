@@ -8,7 +8,7 @@ spring:
   cloud:
     azure:
       servicebus:
-        connection-string: "Endpoint=sb://sb-pedidos360-admin.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=VGHkPbqGpD6umCR7OIOTa2UYZCq0wihbL+ASbHCH9Io="
+        connection-string: "${AZURE_SERVICEBUS_CONNECTION_STRING}"
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092,localhost:9093}
 
